@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Detail Panel - AgroLab Diagnostic</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f4fbf4",
+                      "on-primary-container": "#00422b",
+                      "error-container": "#ffdad6",
+                      "on-error-container": "#93000a",
+                      "surface-variant": "#dde4dd",
+                      "tertiary-container": "#fc7c78",
+                      "error": "#ba1a1a",
+                      "on-secondary-fixed-variant": "#38485d",
+                      "on-tertiary-container": "#711419",
+                      "surface-dim": "#d4dcd5",
+                      "surface-container-lowest": "#ffffff",
+                      "background": "#f4fbf4",
+                      "tertiary-fixed": "#ffdad7",
+                      "on-secondary-container": "#54647a",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#842225",
+                      "on-primary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "surface-container": "#e8f0e9",
+                      "inverse-on-surface": "#ebf3eb",
+                      "inverse-primary": "#4edea3",
+                      "secondary": "#505f76",
+                      "on-background": "#161d19",
+                      "on-surface-variant": "#3c4a42",
+                      "on-tertiary-fixed": "#410005",
+                      "surface-container-high": "#e3eae3",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#2b322d",
+                      "on-secondary-fixed": "#0b1c30",
+                      "surface-container-low": "#eef6ee",
+                      "surface-tint": "#006c49",
+                      "on-primary-fixed-variant": "#005236",
+                      "on-surface": "#161d19",
+                      "secondary-fixed-dim": "#b7c8e1",
+                      "tertiary": "#a43a3a",
+                      "secondary-fixed": "#d3e4fe",
+                      "outline-variant": "#bbcabf",
+                      "outline": "#6c7a71",
+                      "surface-container-highest": "#dde4dd",
+                      "primary-container": "#10b981",
+                      "primary-fixed-dim": "#4edea3",
+                      "on-primary-fixed": "#002113",
+                      "primary": "#006c49",
+                      "surface-bright": "#f4fbf4",
+                      "tertiary-fixed-dim": "#ffb3af",
+                      "secondary-container": "#d0e1fb",
+                      "primary-fixed": "#6ffbbe"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "gutter": "16px",
+                      "xl": "32px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "margin": "24px",
+                      "base": "8px"
+              },
+              "fontFamily": {
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "h3": [
+                              "Inter"
+                      ],
+                      "h1": [
+                              "Inter"
+                      ],
+                      "display": [
+                              "Inter"
+                      ],
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "h2": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "h3": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "h1": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display": [
+                              "36px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "h2": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-lowest text-emerald-600 font-inter text-[13px] font-medium fixed left-0 top-0 h-screen w-64 border-r border-outline-variant flat no shadows flex flex-col p-4 gap-y-1 z-50">
+<div class="mb-lg px-sm">
+<div class="flex items-center gap-sm mb-xs">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold">A</div>
+<div>
+<h1 class="text-xl font-black text-emerald-600 font-h2 text-h2 leading-none">AgroLab</h1>
+<p class="font-label-sm text-label-sm text-secondary">Greenhouse Alpha</p>
+</div>
+</div>
+</div>
+<button class="bg-primary text-on-primary w-full py-2 rounded-xl font-label-md text-label-md flex items-center justify-center gap-sm mb-md hover:bg-on-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            New Diagnostic
+        </button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-md px-sm py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-md px-sm py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="potted_plant">potted_plant</span>
+                Plants
+            </a>
+<a class="flex items-center gap-md px-sm py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="biotech">biotech</span>
+                Diagnoses
+            </a>
+<a class="flex items-center gap-md px-sm py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="grid_view">grid_view</span>
+                Sections
+            </a>
+<a class="flex items-center gap-md px-sm py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="assignment_turned_in">assignment_turned_in</span>
+                Tasks
+            </a>
+<a class="flex items-center gap-md px-sm py-2 bg-emerald-50 text-emerald-700 rounded-md scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="admin_panel_settings">admin_panel_settings</span>
+                Admin Panel
+            </a>
+</nav>
+<div class="mt-auto pt-md border-t border-outline-variant space-y-1">
+<a class="flex items-center gap-md px-sm py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="help">help</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-md px-sm py-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all rounded-md" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+                Log Out
+            </a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col ml-64 min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest text-emerald-600 font-inter text-sm antialiased docked full-width top-0 z-40 border-b border-outline-variant flat no shadows flex justify-between items-center h-14 px-6 w-full sticky">
+<div class="flex items-center gap-md">
+<div class="text-lg font-bold tracking-tight text-gray-900 font-h3 text-h3">AgroLab Diagnostic</div>
+<div class="relative ml-lg">
+<span class="material-symbols-outlined absolute left-2 top-1/2 -translate-y-1/2 text-secondary text-[18px]">search</span>
+<input class="pl-8 pr-4 py-1.5 bg-surface-container-low border-outline-variant rounded-full text-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none w-64 transition-all" placeholder="Search diagnoses..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="p-1.5 text-gray-500 hover:bg-gray-50 transition-colors rounded-full relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-1.5 text-gray-500 hover:bg-gray-50 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant ml-sm">
+<img alt="Researcher Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3wpGbMf3_ZtXpoTNd4D2hj4YA7aM7n8VpCQOi6M9dLb38noy-Q394iXhXJ82qgxlck5CF1VMNPqczXNSfl6B6Gp2J7rTD6-d9qMQLpcIuZPeZW0zA8lEu--eXib5MHkRdyz9CKZf4tgEaSJYNgX5skpfG6G8jE7J9GNKHMqK0ngikW5AmbXa3anHBaD9G03qb9Hw15cUZQUAUXBruRpGwhTnAOSROp58scuBFNLFzDFgN6_Qgh0oRXiSsorfC6qrhLW_dppvubI-n"/>
+</div>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 overflow-y-auto p-margin">
+<div class="max-w-7xl mx-auto h-full flex flex-col">
+<div class="flex justify-between items-end mb-lg">
+<div>
+<div class="flex items-center gap-2 text-secondary font-label-md text-label-md mb-xs">
+<a class="hover:text-primary" href="#">Admin Panel</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary" href="#">Review Queue</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-on-surface">Diag-REQ-0092</span>
+</div>
+<h2 class="font-h1 text-h1 text-on-surface">Diagnostic Review: Tomato Solanum lycopersicum</h2>
+</div>
+<div class="flex gap-sm">
+<button class="px-4 py-2 border border-outline-variant bg-surface-container-lowest text-secondary rounded-xl font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                            History
+                        </button>
+<button class="px-4 py-2 border border-outline-variant bg-surface-container-lowest text-error rounded-xl font-label-md text-label-md hover:bg-error-container hover:text-on-error-container transition-colors">
+                            Reject
+                        </button>
+<button class="px-6 py-2 bg-primary text-on-primary rounded-xl font-label-md text-label-md hover:bg-on-primary-container transition-colors shadow-sm">
+                            Approve Diagnostic
+                        </button>
+</div>
+</div>
+<!-- Split View Container -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter flex-1 min-h-[600px]">
+<!-- Left: Image Preview -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden flex flex-col">
+<div class="p-sm border-b border-outline-variant bg-surface flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">image</span>
+<span class="font-label-md text-label-md text-secondary">Uploaded Evidence (3 Images)</span>
+</div>
+<div class="flex gap-xs">
+<button class="p-1 hover:bg-surface-container rounded"><span class="material-symbols-outlined text-[20px]">zoom_in</span></button>
+<button class="p-1 hover:bg-surface-container rounded"><span class="material-symbols-outlined text-[20px]">zoom_out</span></button>
+<button class="p-1 hover:bg-surface-container rounded"><span class="material-symbols-outlined text-[20px]">center_focus_strong</span></button>
+</div>
+</div>
+<div class="flex-1 bg-surface-container-low relative p-md flex items-center justify-center">
+<div class="relative w-full h-full max-h-[500px] rounded-lg overflow-hidden border border-outline-variant/50 shadow-sm">
+<img alt="close up of tomato plant leaves showing signs of early blight with dark concentric rings and yellow halos under bright greenhouse lighting" class="w-full h-full object-contain bg-white" data-alt="close up of tomato plant leaves showing signs of early blight with dark concentric rings and yellow halos under bright greenhouse lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQaLikjUUy8y9o2FpKgjPJZioA5A-mVkmLlo2fhuR9ntEFKGxoZc8PZW8-bY1wltkkGdHlOjR87ecrFOUzPz52vSANre_LnjanlirL8hz26zxSAPq6C-Fi-MVacX6kK2YCPLFsHvc87OOAmojAU2JXWlxOGZ1huD6msq_2FMOhDgSQUGamSgSxsqnyK7vHJLrQA7mGxSX_DEicZGe9Y0xPDsgVVD2A67wCZoNHGz5jaM6Rma5e1cl55kgT7cFtG1OdKes3ac56wYns"/>
+<!-- Bounding Box Overlay -->
+<div class="absolute top-[20%] left-[30%] w-[40%] h-[50%] border-2 border-primary-container border-dashed bg-primary-container/10 rounded">
+<span class="absolute -top-6 left-0 bg-primary-container text-white text-[10px] font-bold px-1.5 py-0.5 rounded shadow">Region of Interest 1</span>
+</div>
+</div>
+</div>
+<div class="p-sm border-t border-outline-variant bg-surface flex gap-sm overflow-x-auto">
+<div class="w-20 h-20 rounded border-2 border-primary overflow-hidden shrink-0 cursor-pointer">
+<img alt="thumbnail 1" class="w-full h-full object-cover" data-alt="thumbnail 1 of diseased tomato leaf" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiuGx00qspyq3EAm3u5dsHqVmx-Pu2i9n3r5UK0AoXXUyrdIjAQISIIB3fnU--9BbW5mWh6J9pa-hYqfER1kuuw-RaqdxLMOyTg7HAXucS5_lJXt4IUO2n8Zwqzk9WjZgWKSKaknq1SNHVhBTY3kBCmBO8XlE4vz7-T0h6kvhXJzwowPN5SsBo0-813QRYhrZQIZH4-CgkkfNesiheibIybDFMVGSTTFXRj7Imj7oaFAjaktZ94ipj9wzBxrJys7TdLq3rZbWQrptw"/>
+</div>
+<div class="w-20 h-20 rounded border border-outline-variant opacity-70 hover:opacity-100 overflow-hidden shrink-0 cursor-pointer transition-opacity">
+<img alt="thumbnail 2" class="w-full h-full object-cover" data-alt="thumbnail 2 showing overall tomato plant structure in greenhouse" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQfQ5gp4Jl7ErknrxjzmSHKYM_xz_B0zJH3PCShIfSVtmzN0GROCaQsj9PDq6B7IMW4q9aqNE8VCRENwdDvg9j3jT5_4W0rxODfOsLsNJMMGTTmkW-Bhmlqeeb-HRQ7LBufHmStOkd3vc9G-13J1GhlQOvBAAsJCYJ4UBjZ0fYHjdVqrrwn000lCFgGZFMrWlL8M2foi8U6YX2hCzNmTfQKtpPp9U7awlcFJUQ9xFZrKzXyGknGWNnduCedc8SLm_JzFbyZ6rlbJeq"/>
+</div>
+<div class="w-20 h-20 rounded border border-outline-variant opacity-70 hover:opacity-100 overflow-hidden shrink-0 cursor-pointer transition-opacity">
+<img alt="thumbnail 3" class="w-full h-full object-cover" data-alt="thumbnail 3 showing soil and base stem of tomato plant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChccfEOYvf9OPxYwkq8H7wmdqgfj8mHRzHzuZSKmOA51ZDLsgOV5R3BU_8-jl87E97DLiSe-sKX62qIhMsxdsIbNb4HIPMVwgiFsACwuYhjQN5Sj_2eO-aji1GgHYpQnrZGw_MUlLBOV5hp5SrI01FZmsZNRbOyWXl7EmjGKr76WbTJjFZQVqSOZiF_8fLJwhxjRzCnuDKsPu1K5GvIUVtUs7z0sJ2Qw-ZCdQ0O24NE0q03Wt2Xv4k-vlN0SyE0AaIcRI1TKfqDYr5"/>
+</div>
+</div>
+</div>
+<!-- Right: Diagnostic Details -->
+<div class="lg:col-span-5 flex flex-col gap-gutter">
+<!-- Prediction Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md shadow-sm">
+<div class="flex justify-between items-start mb-md">
+<div>
+<h3 class="font-h3 text-h3 text-on-surface mb-1">AI Prediction</h3>
+<p class="font-body-sm text-body-sm text-secondary">Model: Vision-Agri-v2.4</p>
+</div>
+<span class="bg-error-container text-on-error-container px-2 py-1 rounded-full font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+                                    High Risk
+                                </span>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-1">
+<span class="text-on-surface">Primary: Early Blight (Alternaria solani)</span>
+<span class="text-primary font-bold">94%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 94%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-sm text-label-sm mb-1">
+<span class="text-secondary">Secondary: Septoria Leaf Spot</span>
+<span class="text-secondary">12%</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 12%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Form -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md shadow-sm flex-1 flex flex-col">
+<h3 class="font-h3 text-h3 text-on-surface mb-md">Review Details</h3>
+<div class="space-y-md flex-1">
+<!-- Remediation Plan -->
+<div>
+<label class="block font-label-md text-label-md text-secondary mb-xs">Remediation Plan (Auto-generated)</label>
+<textarea class="w-full h-32 p-3 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:ring-2 focus:ring-primary focus:border-primary outline-none resize-none">1. Isolate affected plants immediately to prevent spread.
+2. Prune and destroy all lower leaves showing lesions. Do not compost.
+3. Apply copper-based fungicide or chlorothalonil according to label instructions.
+4. Improve air circulation by adjusting fan speeds in Section B.</textarea>
+</div>
+<!-- Assign To -->
+<div>
+<label class="block font-label-md text-label-md text-secondary mb-xs">Assign Task To</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface border border-outline-variant rounded-lg p-3 pr-10 font-body-sm text-body-sm text-on-surface focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+<option>Select field technician...</option>
+<option selected="">Sarah Jenkins (Zone B Lead)</option>
+<option>Marcus Rodriguez (Agronomist)</option>
+<option>Unassigned Queue</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Internal Notes -->
+<div>
+<label class="block font-label-md text-label-md text-secondary mb-xs">Internal Notes (Optional)</label>
+<input class="w-full p-3 bg-surface border border-outline-variant rounded-lg font-body-sm text-body-sm text-on-surface focus:ring-2 focus:ring-primary focus:border-primary outline-none" placeholder="Add notes for the record..." type="text"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Upload Diagnosis - AgroLab</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f4fbf4",
+                        "on-primary-container": "#00422b",
+                        "error-container": "#ffdad6",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#dde4dd",
+                        "tertiary-container": "#fc7c78",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-tertiary-container": "#711419",
+                        "surface-dim": "#d4dcd5",
+                        "surface-container-lowest": "#ffffff",
+                        "background": "#f4fbf4",
+                        "tertiary-fixed": "#ffdad7",
+                        "on-secondary-container": "#54647a",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#842225",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container": "#e8f0e9",
+                        "inverse-on-surface": "#ebf3eb",
+                        "inverse-primary": "#4edea3",
+                        "secondary": "#505f76",
+                        "on-background": "#161d19",
+                        "on-surface-variant": "#3c4a42",
+                        "on-tertiary-fixed": "#410005",
+                        "surface-container-high": "#e3eae3",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2b322d",
+                        "on-secondary-fixed": "#0b1c30",
+                        "surface-container-low": "#eef6ee",
+                        "surface-tint": "#006c49",
+                        "on-primary-fixed-variant": "#005236",
+                        "on-surface": "#161d19",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "tertiary": "#a43a3a",
+                        "secondary-fixed": "#d3e4fe",
+                        "outline-variant": "#bbcabf",
+                        "outline": "#6c7a71",
+                        "surface-container-highest": "#dde4dd",
+                        "primary-container": "#10b981",
+                        "primary-fixed-dim": "#4edea3",
+                        "on-primary-fixed": "#002113",
+                        "primary": "#006c49",
+                        "surface-bright": "#f4fbf4",
+                        "tertiary-fixed-dim": "#ffb3af",
+                        "secondary-container": "#d0e1fb",
+                        "primary-fixed": "#6ffbbe"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "xl": "32px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "margin": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "h3": ["Inter"],
+                        "h1": ["Inter"],
+                        "display": ["Inter"],
+                        "label-md": ["Inter"],
+                        "h2": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "1.1", "fontWeight": "500"}],
+                        "h3": ["16px", {"lineHeight": "1.5", "fontWeight": "600"}],
+                        "h1": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "display": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                        "h2": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-lowest text-primary font-inter text-[13px] font-medium fixed left-0 top-0 h-screen w-64 border-r border-outline-variant flat no shadows flex flex-col p-4 gap-y-1 z-50">
+<!-- Header -->
+<div class="flex items-center gap-3 px-3 py-4 mb-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="Organization Logo" class="w-full h-full object-cover" data-alt="close up of a modern greenhouse glass panel reflecting a vibrant green plant under bright sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFWuhDbkJyCPmExbl82KMRX5nE7ln1ple3sfbhZ9zWVQEg8RYbW63asMX_eQv5Qdm3JlPenGKR7kEkjFNG4_YNQdovh4S6cJqwbjWVLGdEe-eejYPdrRqMw7tn_kP_OgOhYCW7tjt8C9VvglQkJK-iBIzFmBmp6mXiaI73mKUp_BX3T52KsicBr5qqp0PXRB-CTQU4o7DamNGMNHH4WDu6cXk703dHEXJisqL8GfUQZbtkj_NS9NmNpEa4Tnvs7Kuy2-7jmFbifOh6"/>
+</div>
+<div>
+<h2 class="text-xl font-black text-primary font-h2 text-h2">AgroLab</h2>
+<p class="text-secondary font-label-sm text-label-sm">Greenhouse Alpha</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full bg-primary text-on-primary rounded-xl py-2 px-4 mb-4 flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span class="font-label-md text-label-md">New Diagnostic</span>
+</button>
+<!-- Main Tabs -->
+<div class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2 text-secondary hover:text-on-surface hover:bg-surface-container transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-secondary hover:text-on-surface hover:bg-surface-container transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined text-[20px]">potted_plant</span>
+                Plants
+            </a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-3 py-2 bg-primary-container/20 text-primary rounded-xl scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">biotech</span>
+                Diagnoses
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-secondary hover:text-on-surface hover:bg-surface-container transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+                Sections
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-secondary hover:text-on-surface hover:bg-surface-container transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment_turned_in</span>
+                Tasks
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-secondary hover:text-on-surface hover:bg-surface-container transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+                Admin Panel
+            </a>
+</div>
+<!-- Footer Tabs -->
+<div class="mt-auto pt-4 border-t border-outline-variant flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-secondary hover:text-on-surface hover:bg-surface-container transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-secondary hover:text-on-surface hover:bg-surface-container transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+                Log Out
+            </a>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest text-primary font-inter text-sm antialiased docked full-width top-0 z-40 border-b border-outline-variant flat no shadows flex justify-between items-center h-14 px-6 w-full ml-0 sticky">
+<!-- Left: Branding & Search -->
+<div class="flex items-center gap-6">
+<h1 class="text-lg font-bold tracking-tight text-on-surface font-h3 text-h3">AgroLab Diagnostic</h1>
+<div class="relative hidden md:block w-64">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-secondary text-[18px]">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-xl pl-9 pr-3 py-1.5 text-body-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent placeholder-secondary" placeholder="Search..." type="text"/>
+</div>
+</div>
+<!-- Right: Actions & Profile -->
+<div class="flex items-center gap-2">
+<button class="p-2 text-secondary hover:bg-surface-container transition-colors rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="p-2 text-secondary hover:bg-surface-container transition-colors rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<div class="ml-2 w-8 h-8 rounded-full border border-outline-variant overflow-hidden cursor-pointer">
+<img alt="Researcher Profile" class="w-full h-full object-cover" data-alt="portrait of a researcher looking forward with a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU0EfM6I-KcQOrS0KnFjJi1oO0q9khta8g-zD7m8_dru3_-691ylxUYO2Djy-k76NfNk-MxZbjJQcFVlTIZiz76HyLlFQTPr35Tswbib8D5ZY_sX3Ct5UaHV0Xw7xC3WGijpdTNsJl7_FM12B9tj0lj_7pHFHI7Gdk_cMeKuP_oBXQ8Ccsucnt5CRF1h3DuAqTwJ_bUbuV2bmqMJacmTOvA8PdsZrNlrBmDpjqZEeThHiRaeK1RCz7nAaNtjbAHo23kBU0X4kKezhw"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto p-margin bg-surface">
+<!-- Page Header -->
+<div class="mb-lg">
+<h2 class="font-h1 text-h1 text-on-surface mb-xs">New Diagnostic Upload</h2>
+<p class="font-body-md text-body-md text-secondary">Upload an image of a plant leaf or fruit to run an automated health diagnostic.</p>
+</div>
+<!-- Upload Layout Container -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-lg max-w-[1200px]">
+<!-- Left: Upload Form (Takes up 2 columns on lg) -->
+<div class="lg:col-span-2 flex flex-col gap-md">
+<!-- Upload Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+<!-- Drag & Drop Zone -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-xl flex flex-col items-center justify-center text-center hover:bg-surface-container-low hover:border-primary/50 transition-colors cursor-pointer min-h-[280px] mb-lg">
+<div class="w-16 h-16 bg-surface-container rounded-full flex items-center justify-center mb-4 text-primary">
+<span class="material-symbols-outlined text-[32px]">cloud_upload</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-surface mb-2">Drag and drop image here</h3>
+<p class="font-body-sm text-body-sm text-secondary mb-4">PNG, JPG, or JPEG up to 10MB. Ensure lighting is even.</p>
+<button class="bg-surface-container-lowest border border-outline text-secondary font-label-md text-label-md px-4 py-2 rounded-xl hover:bg-surface-container transition-colors">
+                                Browse Files
+                            </button>
+</div>
+<!-- Form Fields -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-lg">
+<div>
+<label class="block font-label-sm text-label-sm text-secondary mb-1 uppercase tracking-wider">Greenhouse Section</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-2 text-body-md appearance-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-on-surface">
+<option value="">Select a section...</option>
+<option value="alpha">Section Alpha (Tomatoes)</option>
+<option value="beta">Section Beta (Peppers)</option>
+<option value="gamma">Section Gamma (Cucumbers)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary pointer-events-none">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-secondary mb-1 uppercase tracking-wider">Plant Type (Optional)</label>
+<div class="relative">
+<select class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl px-3 py-2 text-body-md appearance-none focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-on-surface">
+<option value="">Auto-detect...</option>
+<option value="tomato">Tomato</option>
+<option value="pepper">Bell Pepper</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Submit Action -->
+<div class="flex justify-end">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-6 py-2.5 rounded-xl hover:bg-primary/90 transition-colors flex items-center gap-2 shadow-[0_1px_3px_rgba(0,0,0,0.1)]">
+<span class="material-symbols-outlined text-[18px]">biotech</span>
+                                Run Diagnostic
+                            </button>
+</div>
+</div>
+</div>
+<!-- Right: Preview / Educational Sidebar -->
+<div class="flex flex-col gap-md">
+<!-- Example Prediction Preview (Placeholder state) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+<div class="p-4 border-b border-outline-variant bg-surface-container-low flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">preview</span>
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider">Analysis Preview</span>
+</div>
+<div class="p-4 flex flex-col items-center justify-center text-center min-h-[200px] bg-surface-bright relative">
+<!-- Faux loading/empty state -->
+<div class="w-full h-full absolute inset-0 flex flex-col items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm z-10">
+<span class="material-symbols-outlined text-outline text-[32px] mb-2 opacity-50">image</span>
+<p class="font-body-sm text-body-sm text-secondary">Upload an image to see predictions</p>
+</div>
+<!-- What it will look like underneath -->
+<div class="w-full">
+<div class="flex justify-between items-center mb-2">
+<span class="font-h3 text-h3 text-on-surface">Early Blight</span>
+<span class="bg-error-container text-on-error-container font-label-sm text-label-sm px-2 py-0.5 rounded-full">High Risk</span>
+</div>
+<div class="w-full bg-surface-container rounded-full h-2 mb-1">
+<div class="bg-primary h-2 rounded-full" style="width: 92%"></div>
+</div>
+<div class="flex justify-between text-body-sm text-secondary">
+<span>Confidence Score</span>
+<span>92.4%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Guidelines -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-4">
+<h4 class="font-h3 text-h3 text-on-surface mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">lightbulb</span>
+                            Photo Guidelines
+                        </h4>
+<ul class="flex flex-col gap-2 font-body-sm text-body-sm text-secondary">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[16px] mt-0.5">check_circle</span>
+                                Ensure the affected area is in focus.
+                            </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[16px] mt-0.5">check_circle</span>
+                                Use natural or bright, even lighting.
+                            </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[16px] mt-0.5">check_circle</span>
+                                Avoid heavy shadows crossing the leaf.
+                            </li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-error text-[16px] mt-0.5">cancel</span>
+                                Do not upload blurry or motion-blurred images.
+                            </li>
+</ul>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
